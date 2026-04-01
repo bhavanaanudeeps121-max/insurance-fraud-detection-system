@@ -1,0 +1,33 @@
+import networkx as nx
+
+def build_graph(df):
+
+    G = nx.Graph()
+
+    for _, row in df.iterrows():
+
+        claimant = row["Claimant"]
+        doctor = row["Doctor"]
+        shop = row["RepairShop"]
+
+        G.add_edge(claimant, doctor)
+        G.add_edge(claimant, shop)
+
+    return G
+
+
+def detect_fraud(G):
+
+    centrality = nx.degree_centrality(G)
+
+    suspicious = []
+
+    for node, score in centrality.items():
+
+        if score > 0.3:
+            suspicious.append({
+                "entity": node,
+                "risk_score": score
+            })
+
+    return suspicious
